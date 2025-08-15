@@ -1,0 +1,88 @@
+@use "sass:math";
+@use "functions" as *;
+@use "variables" as *;
+
+@mixin fluid-text($max: 48, $min: 16) {
+	$maxViewportWidth: $container-width;
+	$minViewportWidth: $min-width;
+
+	$maxSize: math.div($max, 16);
+	$minSize: math.div($min, 16);
+	$maxWidth: math.div($maxViewportWidth, 16);
+	$minWidth: math.div($minViewportWidth, 16);
+
+	$slope: math.div(($maxSize - $minSize), ($maxWidth - $minWidth));
+	$yAxisIntersection: -$minWidth * $slope + $minSize;
+
+	font-size: clamp(#{$minSize * 1rem}, #{$yAxisIntersection * 1rem} + #{$slope * 100vw}, #{$maxSize * 1rem});
+}
+
+@mixin adaptive-value($property, $start-size, $min-size, $keep-size: 0, $width-from: $container-width, $width-to: $min-width) {
+	@if ($start-size==0) {
+		$start-size: 0.000001;
+	}
+	@if ($min-size==0) {
+		$min-size: 0.000001;
+	}
+
+	// Для calc();
+	$addSize: math.div($start-size - $min-size, 16);
+
+	@if ($width-from == $container-width and $max-width-container == 0) {
+		$width-from: $max-width;
+	}
+
+	// Брейк-поїнти в EM
+	$width-from-media: em($width-from);
+	$width-to-media: em($width-to);
+
+	// Формула плаваючого значення
+	// Джерело: https://css-tricks.com/linearly-scale-font-size-with-css-clamp-based-on-the-viewport/
+	$slope: math.div(($start-size - $min-size), ($width-from - $width-to));
+	$y-intersection: -$width-to * $slope + $min-size;
+	@if ($y-intersection==0) {
+		$y-intersection: 0.000001;
+	}
+	$fly-value: #{rem($y-intersection)}" + " #{$slope * 100}vw;
+
+	// Отримання значення властивості
+	$property-value: #{"clamp(" rem($min-size) "," $fly-value "," rem($start-size) ")"};
+	// Якщо негативні значення
+	@if ($min-size > $start-size) {
+		$property-value: #{"clamp(" rem($start-size) "," $fly-value "," rem($min-size) ")"};
+	}
+
+	// Встановлюємо значення за замовчуванням
+	@if $keep-size != 1 and $keep-size != 3 {
+		@media (min-width: $width-from-media) {
+			#{$property}: rem($start-size);
+		}
+	}
+	// Адаптуємо розмір у проміжку між зазначеними ширинами в'юпорту
+	@media (min-width: $width-to-media) and (max-width: $width-from-media) {
+		#{$property}: $property-value;
+	}
+	@if $keep-size != 1 and $keep-size != 2 {
+		@media (max-width: $width-to-media) {
+			#{$property}: rem($min-size);
+		}
+	}
+}
+
+@mixin flex-center($inline: false) {
+	@if $inline {
+		display: inline-flex;
+	} @else {
+		display: flex;
+	}
+
+	justify-content: center;
+	align-items: center;
+}
+
+@mixin abs-center {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	translate: -50% -50%;
+}

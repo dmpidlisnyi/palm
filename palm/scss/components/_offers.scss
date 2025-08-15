@@ -1,0 +1,203 @@
+@use "../abstracts" as *;
+
+.offers {
+	@include adaptive-value("padding-block", 60, 30);
+	&__container {
+	}
+	&__title {
+		@include fluid-text(40, 30);
+		font-weight: 500;
+		text-align: center;
+		color: var(--color-indigo);
+		&:not(:last-child) {
+			margin-bottom: 0.75em;
+		}
+	}
+	&__products {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(rem(260), 100%), 1fr));
+		gap: rem(20);
+		@media (min-width: 53.1238em) and (max-width: 70.6238em) {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+	&__item {
+	}
+}
+
+// ------------------------- product-card ---------------------------
+.product-card {
+	display: flex;
+	flex-direction: column;
+	row-gap: rem(12);
+	height: 100%;
+	padding: rem(18) rem(16);
+	background-color: var(--color-white);
+	border-radius: rem(12);
+	box-shadow: 0 rem(4) rem(10) rgba(0, 0, 0, 0.05);
+	transition:
+		transform 0.3s,
+		box-shadow 0.5s;
+	transform: translateY(0);
+	will-change: transform;
+	@media (any-hover: hover) and (pointer: fine) {
+		&:hover {
+			transform: translateY(rem(-4));
+			box-shadow: 0 rem(8) rem(20) rgba(0, 0, 0, 0.1);
+			.product-card__image {
+				transform: scale(1.05);
+			}
+		}
+	}
+	// ---------------------- product-card__top -------------------------
+	&__top {
+		position: relative;
+	}
+	&__link-image {
+		max-width: rem(150);
+		aspect-ratio: 1;
+		border-radius: rem(12);
+		overflow: hidden;
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+		}
+	}
+	&__image {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.5s;
+	}
+	&__badge {
+		position: absolute;
+		top: 0;
+		right: 0;
+		pointer-events: none;
+	}
+	// ---------------------- product-card__body ------------------------
+	&__body {
+		flex-grow: 1;
+		& > *:not(:last-child) {
+			margin-bottom: rem(8);
+		}
+	}
+	&__title {
+		font-size: rem(18);
+		font-weight: 600;
+		line-height: 1.2;
+	}
+	&__link-title {
+		@include interaction(
+			$hover: (
+				text-decoration: underline
+			),
+			$activeDesktop: (
+				text-decoration: none
+			)
+		);
+	}
+	&__description {
+		font-size: rem(14);
+		line-height: 1.38;
+		& > *:not(:last-child) {
+			margin-bottom: rem(5);
+		}
+	}
+	// --------------------- product-card__bottom -----------------------
+	&__bottom {
+	}
+	&__price {
+		&:not(:last-child) {
+			margin-bottom: rem(12);
+		}
+	}
+	&__actions {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		column-gap: rem(10);
+	}
+	&__button {
+		&--add-to-cart {
+			padding: rem(12);
+			font-size: rem(14);
+			line-height: 1;
+			color: var(--color-white);
+			background-color: var(--color-indigo);
+			border-radius: rem(8);
+			transition: background-color 0.3s;
+			@include interaction(
+				$hover: (
+					background-color: #2a20df
+				),
+				$activeDesktop: (
+					background-color: var(--color-indigo)
+				)
+			);
+			@media (max-width: 35.6238em) {
+				flex-grow: 1;
+			}
+		}
+		&--favorite {
+			@include flex-center;
+			width: rem(40);
+			aspect-ratio: 1;
+			svg {
+				width: rem(26);
+				transition: fill 0.3s;
+			}
+			svg path {
+				stroke: var(--color-red);
+			}
+			@media (any-hover: hover) and (pointer: fine) {
+				&:hover {
+					svg {
+						fill: var(--color-red);
+					}
+				}
+			}
+			@media (any-hover: none) and (pointer: coarse) {
+				&:active {
+					svg {
+						fill: var(--color-red);
+					}
+				}
+			}
+		}
+	}
+}
+// ---------------------------- badge -------------------------------
+.badge {
+	&__item {
+		padding: rem(4) rem(8);
+		font-size: rem(12);
+		font-weight: 500;
+		color: var(--color-white);
+		border-radius: rem(6);
+		&--green {
+			background-color: var(--color-green);
+		}
+		&--red {
+			background-color: var(--color-red);
+		}
+	}
+}
+// ------------------------ price-product ---------------------------
+.price-product {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	column-gap: rem(10);
+	line-height: 1.5;
+	&__old {
+		text-decoration: line-through;
+		color: #94a3b8;
+	}
+	&__current {
+		font-size: rem(18);
+		font-weight: 600;
+		color: var(--color-green);
+	}
+}

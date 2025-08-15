@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<!-- Google Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/style.css">
+	<title>Repalm</title>
+</head>
+
+<body>
+	<div class="wrapper">
+		<header class="header">
+			<div class="header__container">
+				<div class="header__logo">Logo</div>
+				<nav class="header__menu menu">
+					<ul class="menu__list">
+						<li class="menu__item">
+							<a class="menu__link" href="#">Home</a>
+						</li>
+						<li class="menu__item">
+							<a id="menu-products" class="menu__link" href="#">Products</a>
+							<button class="menu__button" type="button" aria-labelledby="menu-products">
+								<svg focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 12 8">
+									<path fill="#1A1A1A" d="M10.72.845a.75.75 0 1 1 1.06 1.06l-5.25 5.25a.75.75 0 0 1-1.06 0L.22 1.905A.75.75 0 1 1 1.28.845L6 5.565l4.72-4.72Z" />
+								</svg>
+							</button>
+							<ul class="sub-menu" aria-labelledby="menu-products">
+								<li class="sub-menu__item">
+									<a class="sub-menu__link" href="#">Laptops</a>
+								</li>
+								<li class="sub-menu__item">
+									<a class="sub-menu__link" href="#">Phones</a>
+								</li>
+								<li class="sub-menu__item">
+									<a class="sub-menu__link" href="#">Tablets</a>
+								</li>
+								<li class="sub-menu__item">
+									<a class="sub-menu__link" href="#">Accessories</a>
+								</li>
+							</ul>
+						</li>
+						<li class="menu__item">
+							<a id="menu-services" class="menu__link" href="#">Services</a>
+							<button class="menu__button" type="button" aria-labelledby="menu-services">
+								<svg focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 12 8">
+									<path fill="#1A1A1A" d="M10.72.845a.75.75 0 1 1 1.06 1.06l-5.25 5.25a.75.75 0 0 1-1.06 0L.22 1.905A.75.75 0 1 1 1.28.845L6 5.565l4.72-4.72Z" />
+								</svg>
+							</button>
+							<ul class="sub-menu" aria-labelledby="menu-services">
+								<li class="sub-menu__item">
+									<a class="sub-menu__link" href="#">Delivery</a>
+								</li>
+								<li class="sub-menu__item">
+									<a class="sub-menu__link" href="#">Warranty</a>
+								</li>
+								<li class="sub-menu__item">
+									<a class="sub-menu__link" href="#">Support</a>
+								</li>
+							</ul>
+						</li>
+						<li class="menu__item">
+							<a class="menu__link" href="#">About us</a>
+						</li>
+						<li class="menu__item">
+							<a class="menu__link" href="#">Contacts</a>
+						</li>
+					</ul>
+				</nav>
+				<button class="icon-menu" type="button" aria-label="Open menu">
+					<span></span>
+				</button>
+			</div>
+		</header>
+		<main class="page">
+			<section class="offers" aria-labelledby="offers">
+				<div class="offers__container">
+					<h2 id="offers" class="offers__title">Our Best Offers</h2>
+					<ul class="offers__products" aria-labelledby="offers">
+						<li class="offers__item">
+							<article class="product-card">
+								<div class="product-card__top">
+									<a class="product-card__link-image" href="#">
+										<img class="product-card__image" src="img/promotion.webp" alt="SEO Promotion Package">
+									</a>
+									<div class="product-card__badge badge">
+										<div class="badge__item badge__item--red">Sale</div>
+									</div>
+								</div>
+								<div class="product-card__body">
+									<h4 class="product-card__title">
+										<a class="product-card__link-title" href="#">
+											SEO Promotion Package
+										</a>
+									</h4>
+									<div class="product-card__description">
+										<p>
+											A complete site optimization package to reach the top of search results.
+										</p>
+									</div>
+								</div>
+								<div class="product-card__bottom">
+									<div class="product-card__price price-product">
+										<div class="price-product__old">$599.00</div>
+										<div class="price-product__current">$499.00</div>
+									</div>
+									<div class="product-card__actions">
+										<button class="product-card__button product-card__button--add-to-cart" type="button">
+											Add to Cart
+										</button>
+										<button class="product-card__button product-card__button--favorite" type="button" aria-label="Add to favorites">
+											<svg focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="30" height="26" viewBox="0 0 30 26" fill="transparent">
+												<path d="M14.9995 24.5722C-11.6667 9.83331 6.99999 -6.16668 14.9995 3.95072C23 -6.16669 41.6666 9.83331 14.9995 24.5722Z" stroke="#1A1A1A" stroke-width="1.5" />
+											</svg>
+										</button>
+									</div>
+								</div>
+							</article>
+						</li>
+						<li class="offers__item">
+							<article class="product-card">
+								<div class="product-card__top">
+									<a class="product-card__link-image" href="#">
+										<img class="product-card__image" src="img/audit.webp" alt="Analytics dashboard diagrams">
+									</a>
+								</div>
+								<div class="product-card__body">
+									<h4 class="product-card__title">
+										<a class="product-card__link-title" href="#">
+											SEO Audit
+										</a>
+									</h4>
+									<div class="product-card__description">
+										<p>
+											In-depth analysis of technical, content, and off-site ranking factors.
+										</p>
+									</div>
+								</div>
+								<div class="product-card__bottom">
+									<div class="product-card__price price-product">
+										<div class="price-product__current">$199.00</div>
+									</div>
+									<div class="product-card__actions">
+										<button class="product-card__button product-card__button--add-to-cart" type="button">
+											Add to Cart
+										</button>
+										<button class="product-card__button product-card__button--favorite" type="button" aria-label="Add to favorites">
+											<svg focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="30" height="26" viewBox="0 0 30 26" fill="transparent">
+												<path d="M14.9995 24.5722C-11.6667 9.83331 6.99999 -6.16668 14.9995 3.95072C23 -6.16669 41.6666 9.83331 14.9995 24.5722Z" stroke="#1A1A1A" stroke-width="1.5" />
+											</svg>
+										</button>
+									</div>
+								</div>
+							</article>
+						</li>
+						<li class="offers__item">
+							<article class="product-card">
+								<div class="product-card__top">
+									<a class="product-card__link-image" href="#">
+										<img class="product-card__image" src="img/landing-page.webp" alt="Modern landing page mockup">
+									</a>
+								</div>
+								<div class="product-card__body">
+									<h4 class="product-card__title">
+										<a class="product-card__link-title" href="#">
+											Landing Page + SEO
+										</a>
+									</h4>
+									<div class="product-card__description">
+										<p>
+											Creation of a high-converting landing page with full SEO optimization.
+										</p>
+									</div>
+								</div>
+								<div class="product-card__bottom">
+									<div class="product-card__price price-product">
+										<div class="price-product__current">$399.00</div>
+									</div>
+									<div class="product-card__actions">
+										<button class="product-card__button product-card__button--add-to-cart" type="button">
+											Add to Cart
+										</button>
+										<button class="product-card__button product-card__button--favorite" type="button" aria-label="Add to favorites">
+											<svg focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="30" height="26" viewBox="0 0 30 26" fill="transparent">
+												<path d="M14.9995 24.5722C-11.6667 9.83331 6.99999 -6.16668 14.9995 3.95072C23 -6.16669 41.6666 9.83331 14.9995 24.5722Z" stroke="#1A1A1A" stroke-width="1.5" />
+											</svg>
+										</button>
+									</div>
+								</div>
+							</article>
+						</li>
+						<li class="offers__item">
+							<article class="product-card">
+								<div class="product-card__top">
+									<a class="product-card__link-image" href="#">
+										<img class="product-card__image" src="img/consultation.webp" alt="Expert with laptop analytics graphs on screen">
+									</a>
+									<div class="product-card__badge badge">
+										<div class="badge__item badge__item--green">New</div>
+									</div>
+								</div>
+								<div class="product-card__body">
+									<h4 class="product-card__title">
+										<a class="product-card__link-title" href="#">
+											SEO Consultation
+										</a>
+									</h4>
+									<div class="product-card__description">
+										<p>
+											Individual website review and improvement plan from an expert.
+										</p>
+									</div>
+								</div>
+								<div class="product-card__bottom">
+									<div class="product-card__price price-product">
+										<div class="price-product__current">$59.00</div>
+									</div>
+									<div class="product-card__actions">
+										<button class="product-card__button product-card__button--add-to-cart" type="button">
+											Add to Cart
+										</button>
+										<button class="product-card__button product-card__button--favorite" type="button" aria-label="Add to favorites">
+											<svg focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="30" height="26" viewBox="0 0 30 26" fill="transparent">
+												<path d="M14.9995 24.5722C-11.6667 9.83331 6.99999 -6.16668 14.9995 3.95072C23 -6.16669 41.6666 9.83331 14.9995 24.5722Z" stroke="#1A1A1A" stroke-width="1.5" />
+											</svg>
+										</button>
+									</div>
+								</div>
+							</article>
+						</li>
+					</ul>
+				</div>
+			</section>
+		</main>
+		<footer class="footer">
+			<div class="footer__container">
+				<div class="footer__copy">
+					&copy; 2025. All Rights Reserved
+				</div>
+			</div>
+		</footer>
+	</div>
+	<script src="js/script.js"></script>
+</body>
+</html>

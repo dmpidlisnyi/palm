@@ -1,0 +1,93 @@
+@use "functions" as *;
+@use "variables" as *;
+
+@mixin laptop-above {
+	@media (width > em($laptop)) {
+		@content;
+	}
+}
+
+@mixin laptop {
+	@media (width <= em($laptop)) {
+		@content;
+	}
+}
+
+@mixin tablet-above {
+	@media (width > em($tablet)) {
+		@content;
+	}
+}
+
+@mixin tablet {
+	@media (width <= em($tablet)) {
+		@content;
+	}
+}
+
+@mixin mobile-above {
+	@media (width > em($mobile)) {
+		@content;
+	}
+}
+
+@mixin mobile {
+	@media (width <= em($mobile)) {
+		@content;
+	}
+}
+
+@mixin mobile-s-above {
+	@media (width > em($mobile-s)) {
+		@content;
+	}
+}
+
+@mixin mobile-s {
+	@media (width <= em($mobile-s)) {
+		@content;
+	}
+}
+
+@mixin interaction($hover: null, $activeDesktop: null, $activeMobile: null, $hoverReuse: true) {
+	// === DESKTOP: hover & active ===
+	@media (any-hover: hover) and (pointer: fine) {
+		& {
+			@if $hover {
+				&:hover {
+					@include _inject-styles($hover);
+				}
+			}
+
+			@if $activeDesktop {
+				&:active {
+					@include _inject-styles($activeDesktop);
+				}
+			}
+		}
+	}
+
+	// === MOBILE: active ===
+	@if $activeMobile or ($hoverReuse and $hover) {
+		@media (any-hover: none) and (pointer: coarse) {
+			& {
+				&:active {
+					@include _inject-styles(if($activeMobile, $activeMobile, $hover));
+				}
+			}
+		}
+	}
+}
+
+// Helper для вкладених селекторів і властивостей міксину interaction
+@mixin _inject-styles($map) {
+	@each $key, $value in $map {
+		@if type-of($value) == "map" {
+			#{ $key } {
+				@include _inject-styles($value);
+			}
+		} @else {
+			#{ $key }: #{$value};
+		}
+	}
+}

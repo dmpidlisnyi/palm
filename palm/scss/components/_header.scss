@@ -1,0 +1,278 @@
+@use "../abstracts" as *;
+
+.header {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	background-color: var(--color-light-gray);
+	box-shadow: 0 rem(2) rem(4) rgba(0, 0, 0, 0.05);
+	&__container {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		column-gap: rem(15);
+	}
+	&__logo {
+		position: relative;
+		z-index: 2;
+		font-size: rem(20);
+		font-weight: 500;
+		letter-spacing: 0.1em;
+		color: var(--color-indigo);
+	}
+	&__menu {
+	}
+}
+// ----------------------------- menu -------------------------------
+.menu {
+	&__list {
+		display: flex;
+		justify-content: center;
+		flex-wrap: wrap;
+		column-gap: rem(30);
+	}
+	&__item {
+		position: relative;
+		display: flex;
+		align-items: center;
+		column-gap: rem(4);
+		@media (any-hover: hover) and (pointer: fine) {
+			&:hover {
+				.menu__link,
+				.menu__button {
+					color: var(--color-indigo);
+				}
+				.menu__button svg {
+					transform: rotate(-180deg);
+				}
+				.sub-menu {
+					opacity: 1;
+					visibility: visible;
+					transform: translateY(0);
+					pointer-events: auto;
+				}
+			}
+		}
+		&.is-open {
+			.menu__link,
+			.menu__button {
+				color: var(--color-indigo);
+			}
+			.menu__button svg {
+				transform: rotate(-180deg);
+			}
+			.sub-menu {
+				opacity: 1;
+				visibility: visible;
+				transform: translateY(0);
+				pointer-events: auto;
+			}
+		}
+	}
+	&__link {
+		padding-block: rem(16);
+		line-height: 1.5;
+		@media (any-hover: none) and (pointer: coarse) {
+			&:active {
+				color: var(--color-indigo);
+			}
+		}
+	}
+	&__button {
+		@include flex-center;
+		width: rem(24);
+		aspect-ratio: 1;
+		svg {
+			width: rem(12);
+			transition: transform 0.3s;
+			path {
+				fill: currentColor;
+			}
+		}
+	}
+}
+// --------------------------- sub-menu -----------------------------
+.sub-menu {
+	@include mobile-above {
+		position: absolute;
+		top: 100%;
+		left: rem(-10);
+		z-index: 50;
+		min-width: rem(180);
+		background-color: var(--color-white);
+		box-shadow: 0 rem(4) rem(10) rgba(0, 0, 0, 0.1);
+		transform: translateY(rem(10));
+		opacity: 0;
+		visibility: hidden;
+		transition: all 0.3s;
+		pointer-events: none;
+	}
+	&__item {
+	}
+	&__link {
+		display: block;
+		padding: rem(10);
+		@media (any-hover: hover) and (pointer: fine) {
+			&:hover {
+				color: var(--color-indigo);
+				background-color: var(--color-gray);
+			}
+			&:active {
+				color: var(--color-dark-gray);
+			}
+		}
+		@media (any-hover: none) and (pointer: coarse) {
+			&:active {
+				color: var(--color-indigo);
+			}
+		}
+	}
+}
+// -------------------------- icon-menu -----------------------------
+.icon-menu {
+	position: relative;
+	z-index: 2;
+	display: none;
+	width: rem(40);
+	height: rem(40);
+	&::before,
+	&::after,
+	span::before,
+	span::after {
+		content: "";
+		position: absolute;
+		width: 60%;
+		height: rem(2);
+		background-color: var(--color-indigo);
+		border-radius: rem(1);
+		pointer-events: none;
+	}
+	&::before,
+	&::after {
+		left: 50%;
+		transition: all 0.3s;
+		transform: translateX(-50%);
+	}
+	&::before {
+		top: rem(10);
+	}
+	&::after {
+		bottom: rem(10);
+	}
+	span {
+		position: absolute;
+		top: 50%;
+		left: 0;
+		width: 100%;
+		height: rem(2);
+		transform: translateY(-50%);
+		pointer-events: none;
+	}
+	span::before {
+		left: 0;
+		transition:
+			left 0.3s,
+			translate 0.3s,
+			rotate 0.3s 0s;
+	}
+	span::after {
+		right: 0;
+		transition:
+			right 0.3s,
+			translate 0.3s,
+			rotate 0.3s 0s;
+	}
+}
+.menu-open {
+	.icon-menu::before,
+	.icon-menu::after {
+		transform: translate(-50%, -50%);
+		opacity: 0;
+	}
+	.icon-menu::before {
+		top: 50%;
+	}
+	.icon-menu::after {
+		bottom: 50%;
+	}
+	.icon-menu span::before {
+		left: 50%;
+		translate: -50% 0;
+		rotate: -45deg;
+		transition:
+			left 0.3s,
+			translate 0.3s,
+			rotate 0.3s 0.3s;
+	}
+	.icon-menu span::after {
+		right: 50%;
+		translate: 50% 0;
+		rotate: 45deg;
+		transition:
+			right 0.3s,
+			translate 0.3s,
+			rotate 0.3s 0.3s;
+	}
+}
+@include mobile {
+	body.menu-open {
+		overflow: hidden;
+	}
+	.header {
+		padding-block: rem(5);
+		&::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: 1;
+			width: 100%;
+			height: rem(50);
+			background-color: var(--color-light-gray);
+			box-shadow: 0 rem(2) rem(4) rgba(0, 0, 0, 0.05);
+			pointer-events: none;
+		}
+	}
+	.menu {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		padding: rem(50) rem(15) rem(30);
+		text-align: center;
+		background-color: var(--color-gray);
+		transform: translateX(100%);
+		overflow: auto;
+		transition: transform 0.5s;
+	}
+	.menu-open .menu {
+		transform: translateY(0);
+	}
+	.menu__list {
+		flex-direction: column;
+	}
+	.menu__item {
+		flex-direction: column;
+		align-items: center;
+		width: 100%;
+	}
+	.menu__link {
+		font-size: rem(24);
+	}
+	.menu__button {
+		display: none;
+	}
+	.icon-menu {
+		display: block;
+	}
+	.sub-menu {
+		width: inherit;
+		text-align: center;
+		background-color: var(--color-white);
+		border-radius: rem(10);
+	}
+	.sub-menu__link {
+		display: inline-block;
+		font-size: rem(18);
+	}
+}
